@@ -1,6 +1,6 @@
 # Kurdish Date Picker
 
-A reusable React date picker for the Kurdish solar calendar. It supports Sorani (RTL), Kurmanji (LTR), English (LTR), Kurdish leap years, and Gregorian ISO values for APIs and databases.
+A reusable React date picker for the Kurdish solar calendar. It supports Sorani (RTL), Kurmanji (LTR), Kurdish leap years, and Gregorian ISO values for APIs and databases.
 
 ## Install
 
@@ -45,7 +45,7 @@ export function DateField() {
 | --- | --- | --- | --- |
 | `value` | `string \| null` | `undefined` | Controlled Gregorian ISO date (`YYYY-MM-DD`). |
 | `onChange` | `(value: string) => void` | — | Called after a valid Kurdish date is selected. |
-| `locale` | `ckb \| kmr \| en` | `ckb` | Sorani is RTL. Kurmanji and English are LTR. |
+| `locale` | `ckb \| kmr` | `ckb` | Sorani is RTL. Kurmanji is LTR. |
 | `theme` | theme name | `emerald` | One of the ten included Tailwind palette based themes. |
 | `mode` | `light \| dark` | `light` | Color mode. |
 | `label` | `string` | localized label | Accessible field label. |

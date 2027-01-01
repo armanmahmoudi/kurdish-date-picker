@@ -9,7 +9,7 @@ import {
   type KurdishDateParts,
 } from './calendar';
 
-export type KurdishDatePickerLocale = 'ckb' | 'kmr' | 'en';
+export type KurdishDatePickerLocale = 'ckb' | 'kmr';
 export type KurdishDatePickerTheme = 'emerald' | 'purple' | 'ocean-blue' | 'turquoise' | 'amber' | 'magenta' | 'indigo' | 'coral' | 'orange' | 'petrol';
 export type KurdishDatePickerMode = 'light' | 'dark';
 
@@ -46,13 +46,6 @@ const copy: Record<KurdishDatePickerLocale, Copy> = {
     convert: 'Dîrokê kontrol bike', previous: 'Meha berê', next: 'Meha pêş', leap: 'Ev sal saleke biser e', common: 'Ev sal ne biser e',
     invalid: 'Ev dîrok di salnameya Kurdî de ne derbasdar e.', selected: 'Dîroka hilbijartî', gregorian: 'Nirxa ji bo danegehê',
     weekdays: ['Şemî', 'Yekşem', 'Duşem', 'Sêşem', 'Çarşem', 'Pêncşem', 'În'],
-    months: ['Xakelêwe', 'Banemer', 'Cozerdan', 'Pûşper', 'Gelawêj', 'Xermanan', 'Rezber', 'Xezelwer', 'Sermawez', 'Befranbar', 'Rêbendan', 'Reşeme'],
-  },
-  en: {
-    label: 'Date', placeholder: 'Choose a date', day: 'Day', month: 'Month', year: 'Kurdish year',
-    convert: 'Check date', previous: 'Previous month', next: 'Next month', leap: 'Leap year', common: 'Common year',
-    invalid: 'This date is not valid in the Kurdish calendar.', selected: 'Selected date', gregorian: 'Gregorian value for database',
-    weekdays: ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
     months: ['Xakelêwe', 'Banemer', 'Cozerdan', 'Pûşper', 'Gelawêj', 'Xermanan', 'Rezber', 'Xezelwer', 'Sermawez', 'Befranbar', 'Rêbendan', 'Reşeme'],
   },
 };
