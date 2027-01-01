@@ -119,10 +119,6 @@
 .kdp__day { min-width: 0; aspect-ratio: 1; padding: 0; border-radius: 0.55rem; background: transparent; cursor: pointer; font-size: 0.85rem; }
 .kdp__day--selected { border-color: var(--kdp-brand); background: var(--kdp-brand); color: #fff; font-weight: 750; }
 .kdp__empty { aspect-ratio: 1; }
-.kdp__result { display: grid; gap: 0.25rem; padding: 0.65rem 0.75rem; border: 1px solid color-mix(in srgb, var(--kdp-brand) 28%, var(--kdp-border)); border-radius: 0.7rem; background: color-mix(in srgb, var(--kdp-brand) 8%, var(--kdp-surface)); font-size: 0.8rem; }
-.kdp__result strong { color: var(--kdp-brand); }
-.kdp__result code { direction: ltr; unicode-bidi: isolate; padding-inline: 0.25rem; color: var(--kdp-text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-
 @keyframes kdp-enter { from { opacity: 0; transform: translateY(-0.25rem); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .kdp__popover, .kdp__chevron, .kdp__trigger { animation: none; transition: none; } }
 @media (max-width: 360px) { .kdp__popover { padding: 0.7rem; } .kdp__weekday { font-size: 0.58rem; } }

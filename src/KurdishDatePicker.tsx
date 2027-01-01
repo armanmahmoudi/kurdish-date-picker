@@ -29,7 +29,7 @@ export interface KurdishDatePickerProps {
 
 interface Copy {
   label: string; placeholder: string; day: string; month: string; year: string; convert: string;
-  previous: string; next: string; leap: string; common: string; invalid: string; selected: string; gregorian: string;
+  previous: string; next: string; leap: string; common: string; invalid: string;
   weekdays: string[]; months: string[];
 }
 
@@ -37,14 +37,14 @@ const copy: Record<KurdishDatePickerLocale, Copy> = {
   ckb: {
     label: 'بەروار', placeholder: 'بەروار هەڵبژێرە', day: 'ڕۆژ', month: 'مانگ', year: 'ساڵی کوردی',
     convert: 'پشکنینی بەروار', previous: 'مانگی پێشوو', next: 'مانگی دواتر', leap: 'ئەمساڵ کبیسەیە', common: 'ئەمساڵ کبیسە نییە',
-    invalid: 'ئەم بەروارە لە ساڵنامەی کوردیدا دروست نییە.', selected: 'بەرواری هەڵبژێردراو', gregorian: 'نرخی ئامادە بۆ دیتابەیس',
+    invalid: 'ئەم بەروارە لە ساڵنامەی کوردیدا دروست نییە.',
     weekdays: ['شەممە', 'یەکشەممە', 'دووشەممە', 'سێشەممە', 'چوارشەممە', 'پێنجشەممە', 'هەینی'],
     months: ['خاکەلێوە', 'بانەمەڕ', 'جۆزەردان', 'پووشپەڕ', 'گەلاوێژ', 'خەرمانان', 'ڕەزبەر', 'خەزەڵوەر', 'سەرماوەز', 'بەفرانبار', 'ڕێبەندان', 'ڕەشەمە'],
   },
   kmr: {
     label: 'Dîrok', placeholder: 'Dîrokê hilbijêre', day: 'Roj', month: 'Meh', year: 'Sala Kurdî',
     convert: 'Dîrokê kontrol bike', previous: 'Meha berê', next: 'Meha pêş', leap: 'Ev sal saleke biser e', common: 'Ev sal ne biser e',
-    invalid: 'Ev dîrok di salnameya Kurdî de ne derbasdar e.', selected: 'Dîroka hilbijartî', gregorian: 'Nirxa ji bo danegehê',
+    invalid: 'Ev dîrok di salnameya Kurdî de ne derbasdar e.',
     weekdays: ['Şemî', 'Yekşem', 'Duşem', 'Sêşem', 'Çarşem', 'Pêncşem', 'În'],
     months: ['Xakelêwe', 'Banemer', 'Cozerdan', 'Pûşper', 'Gelawêj', 'Xermanan', 'Rezber', 'Xezelwer', 'Sermawez', 'Befranbar', 'Rêbendan', 'Reşeme'],
   },
@@ -214,10 +214,6 @@ export function KurdishDatePicker({
             ) : <span className="kdp__empty" key={`empty-${index}`} aria-hidden="true" />)}
           </div>
         </div>
-        {selectedParts && selectedIso && <div className="kdp__result" aria-live="polite">
-          <strong>{strings.selected}: {selectedText}</strong>
-          <span>{strings.gregorian}: <code dir="ltr">{selectedIso}</code></span>
-        </div>}
       </div>}
     </div>
   );
