@@ -1,0 +1,29 @@
+{
+  "name": "kurdish-date-picker",
+  "version": "0.1.0",
+  "description": "A themed Kurdish solar calendar date picker for React.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/armanmahmoudi/kurdish-date-picker.git" },
+  "homepage": "https://github.com/armanmahmoudi/kurdish-date-picker#readme",
+  "bugs": { "url": "https://github.com/armanmahmoudi/kurdish-date-picker/issues" },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./style.css": "./dist/style.css"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": ["**/*.css"],
+  "scripts": { "build": "tsc -p tsconfig.json && vite build", "prepublishOnly": "npm run build" },
+  "peerDependencies": { "react": ">=18", "react-dom": ">=18" },
+  "dependencies": { "jalaali-js": "^2.0.1" },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1"
+  }
+}

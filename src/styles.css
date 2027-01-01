@@ -1,0 +1,128 @@
+.kdp {
+  --kdp-brand: #047857;
+  --kdp-brand-hover: #065f46;
+  --kdp-surface: #ffffff;
+  --kdp-input: #ffffff;
+  --kdp-text: #0f172a;
+  --kdp-muted: #64748b;
+  --kdp-border: #cbd5e1;
+  --kdp-danger: #b91c1c;
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  color: var(--kdp-text);
+  font: inherit;
+  line-height: 1.5;
+  text-align: start;
+  color-scheme: light;
+}
+
+.kdp[data-mode='dark'] {
+  --kdp-surface: #0f172a;
+  --kdp-input: #1e293b;
+  --kdp-text: #f8fafc;
+  --kdp-muted: #cbd5e1;
+  --kdp-border: #475569;
+  color-scheme: dark;
+}
+
+.kdp[data-theme='emerald'] { --kdp-brand: #047857; --kdp-brand-hover: #065f46; }
+.kdp[data-theme='purple'] { --kdp-brand: #6d28d9; --kdp-brand-hover: #5b21b6; }
+.kdp[data-theme='ocean-blue'] { --kdp-brand: #1d4ed8; --kdp-brand-hover: #1e40af; }
+.kdp[data-theme='turquoise'] { --kdp-brand: #0f766e; --kdp-brand-hover: #115e59; }
+.kdp[data-theme='amber'] { --kdp-brand: #b45309; --kdp-brand-hover: #92400e; }
+.kdp[data-theme='magenta'] { --kdp-brand: #be185d; --kdp-brand-hover: #9d174d; }
+.kdp[data-theme='indigo'] { --kdp-brand: #4338ca; --kdp-brand-hover: #3730a3; }
+.kdp[data-theme='coral'] { --kdp-brand: #be123c; --kdp-brand-hover: #9f1239; }
+.kdp[data-theme='orange'] { --kdp-brand: #c2410c; --kdp-brand-hover: #9a3412; }
+.kdp[data-theme='petrol'] { --kdp-brand: #0e7490; --kdp-brand-hover: #155e75; }
+
+.kdp__field-label,
+.kdp__label { color: var(--kdp-muted); font-size: 0.82rem; font-weight: 600; }
+
+.kdp__trigger,
+.kdp__input,
+.kdp__nav,
+.kdp__day {
+  box-sizing: border-box;
+  border: 1px solid var(--kdp-border);
+  color: var(--kdp-text);
+  font: inherit;
+}
+
+.kdp__trigger {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.8rem;
+  background: var(--kdp-input);
+  cursor: pointer;
+  text-align: start;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.kdp__trigger:hover:not(:disabled), .kdp__input:hover, .kdp__nav:hover, .kdp__day:hover:not(.kdp__day--selected) {
+  border-color: var(--kdp-brand);
+  background: color-mix(in srgb, var(--kdp-brand) 7%, var(--kdp-input));
+}
+
+.kdp__trigger:focus-visible, .kdp__input:focus-visible, .kdp__nav:focus-visible, .kdp__convert:focus-visible, .kdp__day:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--kdp-brand) 38%, transparent);
+  outline-offset: 2px;
+}
+
+.kdp__trigger:disabled { cursor: not-allowed; opacity: 0.55; }
+.kdp__value { font-weight: 650; }
+.kdp__placeholder { color: var(--kdp-muted); }
+.kdp__chevron { color: var(--kdp-muted); font-size: 1.25rem; transition: transform 140ms ease; }
+.kdp__chevron--open { transform: rotate(180deg); }
+
+.kdp__popover {
+  position: absolute;
+  z-index: 1000;
+  inset-inline: 0;
+  top: calc(100% + 0.45rem);
+  display: grid;
+  gap: 0.9rem;
+  max-height: min(80vh, 42rem);
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--kdp-border);
+  border-radius: 1rem;
+  background: var(--kdp-surface);
+  color: var(--kdp-text);
+  box-shadow: 0 16px 42px rgb(15 23 42 / 0.2);
+  animation: kdp-enter 140ms ease-out;
+}
+
+.kdp__form { display: grid; gap: 0.7rem; }
+.kdp__inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
+.kdp__label { display: grid; min-width: 0; gap: 0.3rem; }
+.kdp__input { width: 100%; min-width: 0; min-height: 2.65rem; padding: 0.45rem 0.55rem; border-radius: 0.65rem; background: var(--kdp-input); }
+.kdp__form-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.kdp__year-kind { color: var(--kdp-muted); font-size: 0.78rem; }
+.kdp__convert { min-height: 2.6rem; padding: 0.45rem 0.8rem; border: 0; border-radius: 0.65rem; background: var(--kdp-brand); color: #fff; font: inherit; font-size: 0.83rem; font-weight: 700; cursor: pointer; }
+.kdp__convert:hover { background: var(--kdp-brand-hover); }
+.kdp__error { margin: 0; padding: 0.55rem 0.7rem; border: 1px solid color-mix(in srgb, var(--kdp-danger) 35%, transparent); border-radius: 0.65rem; background: color-mix(in srgb, var(--kdp-danger) 9%, var(--kdp-surface)); color: var(--kdp-danger); font-size: 0.82rem; }
+
+.kdp__calendar { display: grid; gap: 0.5rem; padding: 0.7rem; border: 1px solid var(--kdp-border); border-radius: 0.85rem; background: color-mix(in srgb, var(--kdp-brand) 3%, var(--kdp-surface)); }
+.kdp__calendar-head { display: grid; grid-template-columns: 2.5rem 1fr 2.5rem; align-items: center; gap: 0.35rem; }
+.kdp__nav { width: 2.5rem; height: 2.5rem; border-radius: 0.7rem; background: var(--kdp-input); cursor: pointer; }
+.kdp__month-title { text-align: center; }
+.kdp__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.2rem; text-align: center; }
+.kdp__weekday { min-width: 0; padding: 0.2rem 0; color: var(--kdp-muted); font-size: 0.68rem; font-weight: 700; }
+.kdp__day { min-width: 0; aspect-ratio: 1; padding: 0; border-radius: 0.55rem; background: transparent; cursor: pointer; font-size: 0.85rem; }
+.kdp__day--selected { border-color: var(--kdp-brand); background: var(--kdp-brand); color: #fff; font-weight: 750; }
+.kdp__empty { aspect-ratio: 1; }
+.kdp__result { display: grid; gap: 0.25rem; padding: 0.65rem 0.75rem; border: 1px solid color-mix(in srgb, var(--kdp-brand) 28%, var(--kdp-border)); border-radius: 0.7rem; background: color-mix(in srgb, var(--kdp-brand) 8%, var(--kdp-surface)); font-size: 0.8rem; }
+.kdp__result strong { color: var(--kdp-brand); }
+.kdp__result code { direction: ltr; unicode-bidi: isolate; padding-inline: 0.25rem; color: var(--kdp-text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+@keyframes kdp-enter { from { opacity: 0; transform: translateY(-0.25rem); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .kdp__popover, .kdp__chevron, .kdp__trigger { animation: none; transition: none; } }
+@media (max-width: 360px) { .kdp__popover { padding: 0.7rem; } .kdp__weekday { font-size: 0.58rem; } }
